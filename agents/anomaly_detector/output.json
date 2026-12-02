@@ -5,3 +5,11 @@
      "high_vibration"
   ]
 }
+
+{
+  "status": "critical",
+  "anomalies": [
+    "high_temperature",
+    "high_vibration"
+  ]
+}
