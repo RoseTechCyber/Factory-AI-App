@@ -5,3 +5,4 @@ SQLAlchemy
 SQLite
 Pydantic
 OpenAI
+gpt-4o-mini
