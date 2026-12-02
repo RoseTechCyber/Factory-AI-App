@@ -1,1 +1,6 @@
-
+FastAPI
+LangGraph
+LangChain
+SQLAlchemy
+SQLite
+Pydantic
