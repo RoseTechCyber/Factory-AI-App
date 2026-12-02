@@ -8,3 +8,6 @@ THRESHOLDS = {
         "vibration": 6.0
     }
 }
+
+def check_thresholds(machine_id, telemetry):
+    ...
