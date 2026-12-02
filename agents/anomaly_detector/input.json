@@ -4,3 +4,10 @@
   "vibration":7.3,
   "rpm":4000
 }
+
+{
+  "machine_id": "MX-002",
+  "temperature": 140,
+  "pressure": 60,
+  "vibration": 8
+}
