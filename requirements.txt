@@ -4,3 +4,4 @@ LangChain
 SQLAlchemy
 SQLite
 Pydantic
+OpenAI
