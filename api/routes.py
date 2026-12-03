@@ -29,18 +29,24 @@ def run_factory_workflow(payload: SensorInput):
     }
 
     trace = langfuse.trace(
-        name="factory_workflow"
+        name="factory_workflow",
+        input=workflow_input
     )
 
-    result = factory_graph.invoke(
-        workflow_input
-    )
+    try:
+        result = factory_graph.invoke(workflow_input)
 
-    trace.update(
-        output=result
-    )
+        trace.update(output=result)
 
-    return result
+        return result
+
+    except Exception as e:
+
+        trace.update(
+            output={"error": str(e)}
+        )
+
+        raise
 
 @router.post("/analyze")
 def analyze(payload: SensorInput):
