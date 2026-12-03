@@ -10,4 +10,18 @@ THRESHOLDS = {
 }
 
 def check_thresholds(machine_id, telemetry):
-    ...
+
+    machine_limits = THRESHOLDS.get(machine_id)
+
+    if not machine_limits:
+        return []
+
+    anomalies = []
+
+    for key, limit in machine_limits.items():
+        if telemetry[key] > limit:
+            anomalies.append(
+                f"{key} exceeds threshold"
+            )
+
+    return anomalies
