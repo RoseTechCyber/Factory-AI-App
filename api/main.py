@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from api.routes import router
 
 app = FastAPI(
-    title="Factory AI API for FireForge Industries"
+    title="FireForge Factory AI API"
 )
 
 app.include_router(router)
