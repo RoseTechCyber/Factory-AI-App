@@ -1,16 +1,18 @@
 import sqlite3
 
 conn = sqlite3.connect("fireforge.db")
+conn.execute("PRAGMA foreign_keys = ON")
 cursor = conn.cursor()
 
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS machines (
-    id TEXT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
     machine_id TEXT NOT NULL,
     machine_type TEXT NOT NULL DEFAULT 'synthetic',
     location TEXT NOT NULL
-),
-INSERT INTO machines (machine_id, machine_type, location)
+ )
+ """)
+cursor.execute(""" INSERT INTO machines (machine_id, machine_type, location)
 VALUES
 ('MX-001', 'Mixer', 'Plant-A'),
 ('EX-002', 'Extruder', 'Plant-A'),
@@ -18,17 +20,19 @@ VALUES
 ('CU-004', 'Cooling Unit', 'Plant-B'),
 ('IS-005', 'Inspection Station', 'Plant-C')
 """)
+
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS sensor_readings (
-    id TEXT PRIMARY KEY,
+   id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
     machine_id TEXT NOT NULL,
     temperature TEXT NOT NULL,
     pressure TEXT NOT NULL,
     vibration TEXT NOT NULL,
     rpm TEXT NOT NULL,
     timestamp TEXT NOT NULL
-   ),
-INSERT INTO sensor_readings
+   )
+""")
+cursor.execute(""" INSERT INTO sensor_readings
 (machine_id, temperature, pressure, vibration, rpm, timestamp)
 VALUES
 
@@ -63,15 +67,18 @@ VALUES
 ('CU-004', 45, 50, 5.5, 1800, CURRENT_TIMESTAMP),
 ('IS-005', 36, 35, 4.0, 1600, CURRENT_TIMESTAMP)
 """)
+
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS anomalies(
-    id TEXT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
     machine_id TEXT NOT NULL,
     severity TEXT NOT NULL,
     details TEXT NOT NULL DEFAULT 'synthetic-idp',
     timestamp TEXT NOT NULL
-),
-INSERT INTO anomalies
+)
+""")
+
+cursor.execute(""" INSERT INTO anomalies
 (machine_id, severity, details, timestamp)
 VALUES
 
@@ -105,13 +112,14 @@ CURRENT_TIMESTAMP
 """)
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS diagnoses (
-    id TEXT PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
     machine_id TEXT NOT NULL,
     root_cause TEXT NOT NULL,
     recommendation TEXT NOT NULL,
     timestamp TEXT NOT NULL
-   ),
-INSERT INTO diagnoses
+   )
+""")
+cursor.execute(""" INSERT INTO diagnoses
 (machine_id, root_cause, recommendation, timestamp)
 VALUES
 
