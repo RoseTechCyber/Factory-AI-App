@@ -5,6 +5,8 @@ from fastapi import APIRouter
 from api.schemas import SensorInput
 from agents.anomaly_agent import detect_anomalies
 from workflows.factory_graph import factory_graph
+from monitoring.tracing import langfuse
+
 
 router = APIRouter()
 
@@ -14,17 +16,28 @@ def health():
 
     return {"status": "healthy"}
     
+    
 @router.post("/factory-workflow")
 def run_factory_workflow(payload: SensorInput):
 
+    workflow_input = {
+        "machine_id": payload.machine_id,
+        "temperature": payload.temperature,
+        "pressure": payload.pressure,
+        "vibration": payload.vibration,
+        "rpm": payload.rpm,
+    }
+
+    trace = langfuse.trace(
+        name="factory_workflow"
+    )
+
     result = factory_graph.invoke(
-        {
-            "machine_id": payload.machine_id,
-            "temperature": payload.temperature,
-            "pressure": payload.pressure,
-            "vibration": payload.vibration,
-            "rpm": payload.rpm
-        }
+        workflow_input
+    )
+
+    trace.update(
+        output=result
     )
 
     return result
