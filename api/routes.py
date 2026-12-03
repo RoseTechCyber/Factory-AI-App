@@ -28,16 +28,19 @@ def run_factory_workflow(payload: SensorInput):
         "rpm": payload.rpm,
     }
 
-    trace = langfuse.trace(
-        name="factory_workflow",
-        input=workflow_input
-    )
+    with langfuse.start_as_current_observation(
+        as_type="span",
+        name="factory_workflow"
+    ) as obs:
 
-    result = factory_graph.invoke(workflow_input)
+        result = factory_graph.invoke(
+            workflow_input
+        )
 
-    trace.update(
-        output=result
-    )
+        obs.update(
+            input=workflow_input,
+            output=result
+        )
 
     langfuse.flush()
 
