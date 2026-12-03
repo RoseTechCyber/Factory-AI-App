@@ -2,7 +2,6 @@ FastAPI
 LangGraph
 LangChain
 SQLAlchemy
-SQLite
 Pydantic
 OpenAI
-gpt-4o-mini
+langchain-openai
