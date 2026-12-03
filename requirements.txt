@@ -5,3 +5,4 @@ SQLAlchemy
 Pydantic
 OpenAI
 langchain-openai
+langfuse
