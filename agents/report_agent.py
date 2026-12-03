@@ -1,5 +1,10 @@
 def report_agent(state):
 
+    anomalies = "\n".join(
+        f"- {item}"
+        for item in state["anomaly_result"]["anomalies"]
+    )
+
     report = f"""
 Factory Health Report
 
@@ -9,7 +14,7 @@ Severity:
 {state['anomaly_result']['severity']}
 
 Anomalies:
-{state['anomaly_result']['anomalies']}
+{anomalies}
 
 Root Cause:
 {state['diagnosis_result']['root_cause']}
