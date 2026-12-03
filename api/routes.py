@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from api.schemas import SensorInput
 from agents.anomaly_agent import detect_anomalies
+from workflows.factory_graph import factory_graph
 
 router = APIRouter()
 
@@ -12,7 +13,21 @@ router = APIRouter()
 def health():
 
     return {"status": "healthy"}
+    
+@router.post("/factory-workflow")
+def run_factory_workflow(payload: SensorInput):
 
+    result = factory_graph.invoke(
+        {
+            "machine_id": payload.machine_id,
+            "temperature": payload.temperature,
+            "pressure": payload.pressure,
+            "vibration": payload.vibration,
+            "rpm": payload.rpm
+        }
+    )
+
+    return result
 
 @router.post("/analyze")
 def analyze(payload: SensorInput):
