@@ -59,3 +59,37 @@ def run_evaluation():
         "status": "success",
         "accuracy": "100%"
     }
+    
+
+from database.session import SessionLocal
+from database.models import EvaluationRun
+
+
+@router.get("/evaluation-history")
+def evaluation_history():
+
+    db = SessionLocal()
+
+    runs = (
+        db.query(EvaluationRun)
+        .order_by(EvaluationRun.id.desc())
+        .limit(20)
+        .all()
+    )
+
+    result = []
+
+    for run in runs:
+
+        result.append(
+            {
+                "accuracy": run.accuracy,
+                "passed": run.passed,
+                "failed": run.failed,
+                "created_at": run.created_at,
+            }
+        )
+
+    db.close()
+
+    return result
