@@ -13,3 +13,6 @@ services
 
       - key: LANGFUSE_SECRET_KEY
         value: sk-lf-8a5091b1-a3ef-4589-9604-dd43d0209626
+
+       - key: LANGFUSE_HOST
+        value: https://cloud.langfuse.com
