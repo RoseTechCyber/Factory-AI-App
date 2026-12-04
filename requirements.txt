@@ -4,6 +4,8 @@ LangChain
 SQLAlchemy
 Pydantic
 OpenAI
+python-dotenv
+dotenv
 uvicorn
 langchain-openai
 langfuse
