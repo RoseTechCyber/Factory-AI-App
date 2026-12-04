@@ -1,5 +1,7 @@
 Install dependencies
 Run tests
+- name: Run Evaluation
+  run: python evaluations/eva.py
 Run lint
 Build Docker image
 Push image
