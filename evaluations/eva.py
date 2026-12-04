@@ -1,6 +1,6 @@
 import json
 
-from services.anomaly_service import detect_anomalies
+from tools.anomaly import detect_anomalies
 
 with open(
     "evaluations/dataset.json",
