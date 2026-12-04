@@ -1,3 +1,7 @@
+from database.models import Diagnosis
+from database.session import SessionLocal
+
+
 def diagnosis_agent(state):
 
     anomalies = state["anomaly_result"]["anomalies"]
@@ -28,5 +32,22 @@ def diagnosis_agent(state):
         }
 
     state["diagnosis_result"] = diagnosis
+
+    db = SessionLocal()
+
+    try:
+
+        diag = Diagnosis(
+            machine_id=state["machine_id"],
+            root_cause=diagnosis["root_cause"],
+            recommendation=diagnosis["action"]
+        )
+
+        db.add(diag)
+        db.commit()
+
+    finally:
+
+        db.close()
 
     return state
