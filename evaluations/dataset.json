@@ -1,1 +1,32 @@
-
+[
+  {
+    "input": {
+      "machine_id": "MX-001",
+      "temperature": 135,
+      "pressure": 80,
+      "vibration": 8.2,
+      "rpm": 4900
+    },
+    "expected_severity": "critical"
+  },
+  {
+    "input": {
+      "machine_id": "MX-001",
+      "temperature": 90,
+      "pressure": 60,
+      "vibration": 2.5,
+      "rpm": 3200
+    },
+    "expected_severity": "healthy"
+  },
+  {
+    "input": {
+      "machine_id": "EX-002",
+      "temperature": 185,
+      "pressure": 84,
+      "vibration": 7.2,
+      "rpm": 4300
+    },
+    "expected_severity": "critical"
+  }
+]
