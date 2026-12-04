@@ -123,3 +123,37 @@ class Diagnosis(Base):
         DateTime,
         default=datetime.utcnow
     )
+    
+class EvaluationCase(Base):
+    __tablename__ = "evaluation_cases"
+
+    id = Column(Integer, primary_key=True)
+
+    machine_id = Column(String)
+
+    temperature = Column(Float)
+    pressure = Column(Float)
+    vibration = Column(Float)
+    rpm = Column(Float)
+
+    expected_severity = Column(String)
+
+    expected_root_cause = Column(String)
+    
+class EvaluationRun(Base):
+    __tablename__ = "evaluation_runs"
+
+    id = Column(Integer, primary_key=True)
+
+    accuracy = Column(Float)
+
+    passed = Column(Integer)
+
+    failed = Column(Integer)
+
+    created_at = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
+    
+
