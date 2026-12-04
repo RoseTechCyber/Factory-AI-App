@@ -1,7 +1,6 @@
 # api/routes.py
 
 from fastapi import APIRouter
-
 from api.schemas import SensorInput
 from agents.anomaly_agent import detect_anomalies
 from workflows.factory_graph import factory_graph
