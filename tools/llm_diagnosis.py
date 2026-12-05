@@ -37,7 +37,11 @@ result = json.loads(
     )
 )
 
-diagnosis = {
+
+
+Keep response concise.
+"""
+   diagnosis = {
     "root_cause": result["root_cause"],
     "action": result["recommended_action"]
 }
@@ -46,10 +50,7 @@ diag = Diagnosis(
     root_cause=result["root_cause"],
     recommendation=result["recommended_action"],
     priority=result["priority"]
-)
-
-Keep response concise.
-"""
+) 
     response = client.models.generate_content(
         model=os.getenv(
             "MODEL_NAME",
