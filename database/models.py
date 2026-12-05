@@ -124,7 +124,7 @@ class Diagnosis(Base):
         default=datetime.utcnow
     )
 
-    prority = Column(
+    priority = Column(
         Text,
         nullable=False
     )
