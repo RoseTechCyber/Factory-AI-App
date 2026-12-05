@@ -10,3 +10,4 @@ uvicorn
 langchain-openai
 langfuse
 google-genai
+streamlit
