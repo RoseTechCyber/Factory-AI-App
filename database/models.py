@@ -123,6 +123,11 @@ class Diagnosis(Base):
         DateTime,
         default=datetime.utcnow
     )
+
+    prority = Column(
+        Text,
+        nullable=False
+    )
     
 class EvaluationCase(Base):
     __tablename__ = "evaluation_cases"
