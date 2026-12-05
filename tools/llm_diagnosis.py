@@ -1,39 +1,46 @@
-from openai import OpenAI
+# tools/llm_diagnosis.py
+import json
 import os
+from google import genai
+from dotenv import load_dotenv
 
-client = OpenAI(
-    api_key=os.getenv(
-        "OPENAI_API_KEY"
-    )
+load_dotenv()
+
+client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
 )
-def diagnose_machine(
-    machine_id,
-    anomalies
-):
+
+
+def diagnose(machine_id, anomalies):
 
     prompt = f"""
 You are a predictive maintenance engineer.
 
-Machine:
+Machine Id:
 {machine_id}
 
 Detected anomalies:
 {anomalies}
 
-Provide:
+Return ONLY valid JSON:
 
-1. Root cause
-2. Recommended action
+{{
+  "root_cause": "...",
+  "recommended_action": "...",
+  "priority": "LOW|MEDIUM|HIGH"
+}}
 
-Return concise JSON.
+Keep response concise.
 """
 
-    response = client.responses.create(
+    response = client.models.generate_content(
         model=os.getenv(
             "MODEL_NAME",
-            "gpt-4o-mini"
+            "gemini-3.8-flash"
         ),
-        input=prompt
+        contents=prompt,
     )
-
-    return response.output_text
+    
+    result = json.loads(
+    response.text
+)
