@@ -1,6 +1,6 @@
 import sqlite3
 
-conn = sqlite3.connect("fireforge.db")
+conn = sqlite3.connect("tireforge.db")
 conn.execute("PRAGMA foreign_keys = ON")
 cursor = conn.cursor()
 
