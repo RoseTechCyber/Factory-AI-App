@@ -30,9 +30,26 @@ Return ONLY valid JSON:
   "priority": "LOW|MEDIUM|HIGH"
 }}
 
+result = json.loads(
+    diagnose(
+        state["machine_id"],
+        anomalies
+    )
+)
+
+diagnosis = {
+    "root_cause": result["root_cause"],
+    "action": result["recommended_action"]
+}
+diag = Diagnosis(
+    machine_id=state["machine_id"],
+    root_cause=result["root_cause"],
+    recommendation=result["recommended_action"],
+    priority=result["priority"]
+)
+
 Keep response concise.
 """
-
     response = client.models.generate_content(
         model=os.getenv(
             "MODEL_NAME",
@@ -41,6 +58,4 @@ Keep response concise.
         contents=prompt,
     )
     
-    result = json.loads(
-    response.text
-)
+  return response
