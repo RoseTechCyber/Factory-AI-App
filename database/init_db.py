@@ -5,4 +5,4 @@ from database.session import engine
 
 Base.metadata.create_all(bind=engine)
 
-print("FireForge Factory database initialized.")
+print("TireForge Factory database initialized.")
