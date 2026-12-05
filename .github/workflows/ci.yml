@@ -1,7 +1,15 @@
 Install dependencies
 Run tests
-- name: Run Evaluation
-  run: python evaluations/eva.py
+tests:
+  - vars:
+      machine: MX-001
+      anomalies:
+        - high_temperature
+        - high_vibration
+
+    assert:
+      - type: contains
+        value: bearing
 Run lint
 Build Docker image
 Push image
