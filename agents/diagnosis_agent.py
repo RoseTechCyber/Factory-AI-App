@@ -37,10 +37,11 @@ def diagnosis_agent(state):
 
     try:
 
-        diag = Diagnosis(
+         diag = Diagnosis(
             machine_id=state["machine_id"],
-            root_cause=diagnosis["root_cause"],
-            recommendation=diagnosis["action"]
+            root_cause=result["root_cause"],
+            recommendation=result["recommended_action"],
+            priority=result["priority"]
         )
 
         db.add(diag)
