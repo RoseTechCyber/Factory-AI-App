@@ -44,8 +44,8 @@ def diagnosis_agent(state):
             priority=result["priority"]
         )
 
-         db.add(diag)
-         db.commit()
+             db.add(diag)
+             db.commit()
 
     finally:
 
