@@ -9,3 +9,4 @@ dotenv
 uvicorn
 langchain-openai
 langfuse
+google-genai
