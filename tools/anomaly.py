@@ -45,4 +45,3 @@ def detect_anomalies(payload):
         "severity": severity,
         "anomalies": anomalies
     }
-    
