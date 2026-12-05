@@ -41,16 +41,16 @@ result = json.loads(
 
 Keep response concise.
 """
-   diagnosis = {
+diagnosis = {
     "root_cause": result["root_cause"],
     "action": result["recommended_action"]
 }
-diag = Diagnosis(
-    machine_id=state["machine_id"],
-    root_cause=result["root_cause"],
-    recommendation=result["recommended_action"],
-    priority=result["priority"]
-) 
+    diag = Diagnosis(
+        machine_id=state["machine_id"],
+        root_cause=result["root_cause"],
+        recommendation=result["recommended_action"],
+        priority=result["priority"]
+    ) 
     response = client.models.generate_content(
         model=os.getenv(
             "MODEL_NAME",
