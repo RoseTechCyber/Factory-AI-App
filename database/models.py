@@ -126,7 +126,7 @@ class Diagnosis(Base):
 
     priority = Column(
         Text,
-        nullable=False
+        nullable=True
     )
     
 class EvaluationCase(Base):
