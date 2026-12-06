@@ -5,6 +5,11 @@ from api.schemas import SensorInput
 from agents.anomaly_agent import detect_anomalies
 from workflows.factory_graph import factory_graph
 from monitoring.tracing import langfuse
+from database.session import SessionLocal
+from database.models import EvaluationRun
+from database.models import Anomaly
+from sqlalchemy import func
+
 
 
 router = APIRouter()
@@ -44,6 +49,74 @@ def run_factory_workflow(payload: SensorInput):
     langfuse.flush()
 
     return result
+
+@router.get("/reports")
+def get_reports(
+    severity: str | None = None,
+    machine_id: str | None = None
+):
+
+    db = SessionLocal()
+
+    try:
+
+        query = db.query(Anomaly)
+
+        if severity:
+            query = query.filter(
+                Anomaly.severity == severity
+            )
+
+        if machine_id:
+            query = query.filter(
+                func.upper(Anomaly.machine_id)== machine_id.upper()
+            )
+
+        results = query.order_by(
+            Anomaly.timestamp.desc()
+        ).all()
+
+        grouped = {}
+
+        for item in results:
+
+            key = item.machine_id.upper()
+
+            if key not in grouped:
+
+                grouped[key] = {
+                    "machine_id": key,
+                    "severity": item.severity,
+                     "event_count":0,
+                    "latest_anomalies": [],
+                    "latest_timestamp": item.timestamp
+                }
+            grouped[key]["event_count"] += 1
+            if item.details not in grouped[key]["latest_anomalies"]:
+
+                grouped[key]["latest_anomalies"].append(
+                  item.details
+                  )  
+            
+              
+                severity_rank = {
+                    "healthy": 1,
+                    "warning": 2,
+                    "critical": 3
+                 } 
+                 
+            if severity_rank[item.severity] > severity_rank[grouped[key]["severity"]]:
+
+               grouped[key]["severity"] = item.severity
+            
+            
+
+        return list(grouped.values())  
+
+    finally:
+
+           db.close() 
+
     
 @router.post("/analyze")
 def analyze(payload: SensorInput):
@@ -60,10 +133,6 @@ def run_evaluation():
         "accuracy": "100%"
     }
     
-
-from database.session import SessionLocal
-from database.models import EvaluationRun
-
 
 @router.get("/evaluation-history")
 def evaluation_history():
