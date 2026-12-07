@@ -26,7 +26,7 @@ class Machine(Base):
         nullable=False
     )
 
-    machine_type = Column(
+    machine_name = Column(
         String,
         nullable=False
     )
