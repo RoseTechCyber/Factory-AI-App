@@ -1,71 +1,90 @@
+
 # evaluations/eva.py
 
 from database.session import SessionLocal
-from database.models import (
-    EvaluationCase,
-    EvaluationRun
-)
-
-from tools.anomaly import detect_anomalies
+from database.models import EvaluationCase, EvaluationRun
+from tools.thresholds import check_thresholds
 
 
-db = SessionLocal()
+def run_evaluation():
 
-cases = db.query(
-    EvaluationCase
-).all()
+    db = SessionLocal()
 
-correct = 0
-total = len(cases)
+    try:
+        cases = db.query(EvaluationCase).all()
 
-for idx, case in enumerate(cases, start=1):
+        correct = 0
+        total = len(cases)
 
-    payload = {
-        "machine_id": case.machine_id,
-        "temperature": case.temperature,
-        "pressure": case.pressure,
-        "vibration": case.vibration,
-        "rpm": case.rpm,
-    }
+        if total == 0:
+            raise ValueError(
+                "No evaluation cases found. "
+                "Please populate evaluation_cases first."
+            )
 
-    result = detect_anomalies(payload)
+        for idx, case in enumerate(cases, start=1):
 
-    actual = result["severity"]
+            payload = {
+                "temperature": case.temperature,
+                "pressure": case.pressure,
+                "vibration": case.vibration,
+                "rpm": case.rpm,
+            }
 
-    expected = case.expected_severity
+            anomalies = check_thresholds(
+                case.machine_id,
+                payload
+            )
 
-    passed = actual == expected
+            if len(anomalies) == 0:
+                actual = "healthy"
+            elif len(anomalies) == 1:
+                actual = "warning"
+            else:
+                actual = "critical"
 
-    if passed:
-        correct += 1
+            expected = case.expected_severity
+            passed = actual == expected
 
-    print(f"\nTest {idx}")
-    print(f"Machine:  {case.machine_id}")
-    print(f"Expected: {expected}")
-    print(f"Actual:   {actual}")
-    print(f"Pass:     {passed}")
+            if passed:
+                correct += 1
 
-accuracy = (correct / total) * 100
+            print(f"\nTest {idx}")
+            print(f"Machine:  {case.machine_id}")
+            print(f"Expected: {expected}")
+            print(f"Actual:   {actual}")
+            print(f"Pass:     {passed}")
 
-print("\n------------------")
-print(f"Accuracy: {accuracy:.2f}%")
+        accuracy = (correct / total) * 100
 
-run = EvaluationRun(
-    accuracy=accuracy,
-    passed=correct,
-    failed=(total - correct)
-)
+        run = EvaluationRun(
+            accuracy=accuracy,
+            passed=correct,
+            failed=(total - correct)
+        )
 
-db.add(run)
-db.commit()
+        db.add(run)
+        db.commit()
 
-print(
-    f"Evaluation run saved."
-)
+        print("\n------------------")
+        print(f"Accuracy: {accuracy:.2f}%")
 
-print("\n=================")
-print(f"Total Cases: {total}")
-print(f"Passed:      {correct}")
-print(f"Failed:      {total - correct}")
-print(f"Accuracy:    {accuracy:.2f}%")
-print("=================")
+        print("Evaluation run saved.")
+
+        print("\n=================")
+        print(f"Total Cases: {total}")
+        print(f"Passed:      {correct}")
+        print(f"Failed:      {total - correct}")
+        print(f"Accuracy:    {accuracy:.2f}%")
+        print("=================")
+
+    except Exception:
+        db.rollback()
+        raise
+
+    finally:
+        db.close()
+
+
+if __name__ == "__main__":
+    run_evaluation()
