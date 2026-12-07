@@ -1,0 +1,19 @@
+
+description: "TireForge Gemini Diagnosis Evaluation"
+
+providers:
+  - id: "file://evaluations/promptfoo_provider.py"
+    label: "TireForge Gemini Diagnosis"
+
+prompts:
+  - "Generate a predictive maintenance diagnosis."
+
+tests: "file://evaluations/diagnosis_cases.json"
+
+defaultTest:
+  assert:
+    - type: python
+      value: "file://evaluations/promptfoo_assertions.py:check_priority"
+
+    - type: python
+      value: "file://evaluations/promptfoo_assertions.py:check_root_cause_keywords"
