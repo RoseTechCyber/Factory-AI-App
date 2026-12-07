@@ -10,7 +10,7 @@ from sqlalchemy import (
 )
 
 from sqlalchemy.orm import declarative_base
-from datetime import datetime
+from datetime import datetime, timezone
 
 Base = declarative_base()
 
@@ -69,7 +69,7 @@ class SensorReading(Base):
 
     timestamp = Column(
         DateTime,
-        default=datetime.utcnow
+        default=lambda: datetime.now(timezone.utc)
     )
 
 
@@ -95,7 +95,7 @@ class Anomaly(Base):
 
     timestamp = Column(
         DateTime,
-        default=datetime.utcnow
+        default=lambda: datetime.now(timezone.utc)
     )
 
 
@@ -121,7 +121,7 @@ class Diagnosis(Base):
 
     timestamp = Column(
         DateTime,
-        default=datetime.utcnow
+        default=lambda: datetime.now(timezone.utc)
     )
 
     priority = Column(
@@ -158,7 +158,6 @@ class EvaluationRun(Base):
 
     created_at = Column(
         DateTime,
-        default=datetime.utcnow
+        default=lambda: datetime.now(timezone.utc)
     )
     
-
