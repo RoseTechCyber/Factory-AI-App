@@ -1,4 +1,4 @@
-# tests/regression/tresholds.py
+# tests/regression/thresholds.py
 import pytest
 
 from tools.thresholds import check_thresholds
@@ -205,4 +205,3 @@ def test_accepted_temperature_unit_alias():
     anomalies = check_thresholds("MX-001", telemetry)
 
     assert anomalies == []
-
