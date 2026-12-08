@@ -24,15 +24,30 @@ Machine Id:
 Detected anomalies:
 {anomalies}
 
+
 Return ONLY valid JSON:
 
-{{
+{
     "root_cause": "...",
     "recommended_action": "...",
     "priority": "LOW|MEDIUM|HIGH"
-}}
+}
 
-Keep response concise.
+Priority classification rules:
+- No detected anomalies: LOW.
+- Exactly one detected anomaly: MEDIUM.
+- Two or more detected anomalies: HIGH.
+
+The priority MUST follow these rules. Do not increase
+priority based solely on the suspected seriousness of
+the underlying fault.
+
+Explain the likely root cause using the detected
+anomalies as evidence. Do not invent confirmed
+mechanical failures.
+
+Keep the response concise.
+
 """
 
     # Generate diagnosis using Gemini
