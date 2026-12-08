@@ -24,7 +24,7 @@ def call_api(prompt, options, context):
     variables = context.get("vars", {})
 
     machine_id = variables["machine_id"]
-    anomalies = variables["anomalies"]
+    anomalies = json.loads(variables["anomalies_json"])
 
     # Call the existing Gemini diagnosis function
     result = diagnose(machine_id, anomalies)
