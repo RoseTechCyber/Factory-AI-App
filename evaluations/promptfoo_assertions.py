@@ -49,9 +49,9 @@ def check_root_cause_keywords(output, context):
 
     root_cause = diagnosis.get("root_cause", "").lower()
 
-    expected_keywords = context["vars"][
-        "expected_root_cause_keywords"
-    ]
+    expected_keywords = json.loads(
+    context["vars"]["expected_root_cause_keywords_json"]
+    )
 
     missing = [
         keyword
