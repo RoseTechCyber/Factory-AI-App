@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      Gemini_API_Key: ${{ secrets.Gemini_Api_Key }}
+      Gemini_API_Key: ${{ secrets.Gemini_API_Key }}
       MODEL_NAME: gemini-3-flash
 
     steps:
