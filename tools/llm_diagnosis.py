@@ -27,11 +27,11 @@ Detected anomalies:
 
 Return ONLY valid JSON:
 
-{
+{{
     "root_cause": "...",
     "recommended_action": "...",
     "priority": "LOW|MEDIUM|HIGH"
-}
+}}
 
 Priority classification rules:
 - No detected anomalies: LOW.
