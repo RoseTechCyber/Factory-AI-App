@@ -3,59 +3,36 @@
     "description": "MX-001 high temperature",
     "vars": {
       "machine_id": "MX-001",
-      "anomalies": [
-        "temperature: HIGH ALERT - 95.0 °C exceeds maximum 90 °C"
-      ],
+      "anomalies_json": "[\"temperature: HIGH ALERT - 95.0 °C exceeds maximum 90 °C\"]",
       "expected_priority": "MEDIUM",
-      "expected_root_cause_keywords": [
-        "temperature",
-        "overheating"
-      ]
+      "expected_root_cause_keywords_json": "[\"temperature\", \"overheating\"]"
     }
   },
-  
   {
     "description": "MX-001 multiple critical anomalies",
-	"vars": {
-    "machine_id": "MX-001",
-    "anomalies": [
-      "temperature: HIGH ALERT - 95.0 °C exceeds maximum 90 °C",
-      "pressure: HIGH ALERT - 5.0 bar exceeds maximum 4.0 bar",
-      "vibration: HIGH ALERT - 5.0 mm/s exceeds maximum 4.5 mm/s"
-    ],
-    "expected_priority": "HIGH",
-    "expected_root_cause_keywords": [
-      "temperature",
-      "pressure",
-      "vibration"
-    ]
-   }
+    "vars": {
+      "machine_id": "MX-001",
+      "anomalies_json": "[\"temperature: HIGH ALERT - 95.0 °C exceeds maximum 90 °C\", \"pressure: HIGH ALERT - 5.0 bar exceeds maximum 4.0 bar\", \"vibration: HIGH ALERT - 5.0 mm/s exceeds maximum 4.5 mm/s\"]",
+      "expected_priority": "HIGH",
+      "expected_root_cause_keywords_json": "[\"temperature\", \"pressure\", \"vibration\"]"
+    }
   },
-  
   {
     "description": "EX-002 high temperature",
-	"vars": {
-    "machine_id": "EX-002",
-    "anomalies": [
-      "temperature: HIGH ALERT - 16.0 °C exceeds maximum 15.0 °C"
-    ],
-    "expected_priority": "MEDIUM",
-    "expected_root_cause_keywords": [
-      "temperature"
-    ]
-   }
+    "vars": {
+      "machine_id": "EX-002",
+      "anomalies_json": "[\"temperature: HIGH ALERT - 16.0 °C exceeds maximum 15.0 °C\"]",
+      "expected_priority": "MEDIUM",
+      "expected_root_cause_keywords_json": "[\"temperature\"]"
+    }
   },
   {
     "description": "CP-003 high pressure",
-	"vars": {
-    "machine_id": "CP-003",
-    "anomalies": [
-      "pressure: HIGH ALERT - 17.0 bar exceeds maximum 16.0 bar"
-    ],
-    "expected_priority": "MEDIUM",
-    "expected_root_cause_keywords": [
-      "pressure"
-    ]
-  }
+    "vars": {
+      "machine_id": "CP-003",
+      "anomalies_json": "[\"pressure: HIGH ALERT - 17.0 bar exceeds maximum 16.0 bar\"]",
+      "expected_priority": "MEDIUM",
+      "expected_root_cause_keywords_json": "[\"pressure\"]"
+    }
   }
 ]
