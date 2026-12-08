@@ -27,10 +27,10 @@ def api_request(method, endpoint, payload=None, params=None):
 
 
 
-app = FastAPI(
-    title="TireForge Industries-Factory AI API"
+    app = FastAPI(
+        title="TireForge Industries-Factory AI API"
     
-)
+    )
 
 app.include_router(router)
 
