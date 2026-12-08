@@ -1,1 +1,62 @@
+description: "TireForge Factory AI - Predictive Maintenance Evaluation"
+
+prompts:
+  - "Analyze machine {{machine_id}} using its supplied sensor readings."
+
+providers:
+  - id: https
+    label: "TireForge FastAPI Workflow"
+    config:
+      url: "{{env.FASTAPI_URL}}/factory-workflow"
+      method: POST
+      headers:
+        Content-Type: application/json
+      body:
+        machine_id: "{{machine_id}}"
+        temperature: "{{temperature}}"
+        pressure: "{{pressure}}"
+        vibration: "{{vibration}}"
+        rpm: "{{rpm}}"
+
+tests:
+
+  - description: "Normal machine operating conditions"
+    vars:
+      machine_id: "MX-001"
+      temperature: 75
+      pressure: 5
+      vibration: 5
+      rpm: 70
+    assert:
+      - type: is-json
+
+  - description: "High temperature anomaly"
+    vars:
+      machine_id: "MX-001"
+      temperature: 95
+      pressure: 5
+      vibration: 5
+      rpm: 70
+    assert:
+      - type: is-json
+
+  - description: "High vibration anomaly"
+    vars:
+      machine_id: "MX-001"
+      temperature: 75
+      pressure: 5
+      vibration: 12
+      rpm: 70
+    assert:
+      - type: is-json
+
+  - description: "High pressure anomaly"
+    vars:
+      machine_id: "EX-002"
+      temperature: 75
+      pressure: 15
+      vibration: 5
+      rpm: 70
+    assert:
+      - type: is-json
 
