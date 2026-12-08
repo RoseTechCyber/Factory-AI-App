@@ -16,21 +16,14 @@ st.set_page_config(
 )
 
 
-# ----------------------------------
-# API communication
-# ----------------------------------
+# api/main.py
 from fastapi import FastAPI
 
 from api.routes import router
 
-def api_request(method, endpoint, payload=None, params=None):
-
-
-
-    app = FastAPI(
-        title="TireForge Industries-Factory AI API"
-    
-    )
+app = FastAPI(
+    title="TireForge Factory AI API"
+)
 
 app.include_router(router)
 
